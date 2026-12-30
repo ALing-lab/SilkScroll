@@ -124,7 +124,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func startEventTapIfTrusted() {
-        let started = eventTap.start()
+        let maxFPS = NSScreen.screens.map(\.maximumFramesPerSecond).max() ?? 60
+        let started = eventTap.start(initialMaxFPS: maxFPS)
         if started {
             permissionTimer?.invalidate()
             permissionTimer = nil

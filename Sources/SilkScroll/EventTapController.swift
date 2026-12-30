@@ -43,11 +43,10 @@ final class EventTapController: @unchecked Sendable {
         if shouldDisarm { disarmTimer() }
     }
 
-    @MainActor
     @discardableResult
-    func start() -> Bool {
+    func start(initialMaxFPS: Int) -> Bool {
         if eventTap != nil { return true }
-        updateRefreshRate()
+        updateRefreshRate(maxFPS: initialMaxFPS)
 
         let mask: CGEventMask =
             (1 << CGEventType.scrollWheel.rawValue) |
@@ -88,7 +87,10 @@ final class EventTapController: @unchecked Sendable {
             forName: NSApplication.didChangeScreenParametersNotification,
             object: nil, queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.updateRefreshRate() }
+            MainActor.assumeIsolated {
+                let maxFPS = NSScreen.screens.map(\.maximumFramesPerSecond).max() ?? 60
+                self?.updateRefreshRate(maxFPS: maxFPS)
+            }
         }
         return true
     }
@@ -118,9 +120,8 @@ final class EventTapController: @unchecked Sendable {
         }
     }
 
-    @MainActor
-    private func updateRefreshRate() {
-        let hz = Double(min(max(NSScreen.screens.map(\.maximumFramesPerSecond).max() ?? 60, 60), 120))
+    func updateRefreshRate(maxFPS: Int) {
+        let hz = Double(min(max(maxFPS, 60), 120))
         let ns = max(Int((1_000_000_000.0 / hz).rounded()), 1_000_000)
         state.withLock { $0.frameIntervalNs = ns }
     }
