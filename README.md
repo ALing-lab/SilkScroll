@@ -36,7 +36,7 @@ macOS 鼠标平滑滚动与侧键手势工具，纯 Swift + AppKit 编写，无�
 
 需要 macOS 13 或更高版本。
 
-从 [Releases](https://github.com/ALing-lab/SilkScroll/releases) 下载 `SilkScroll-v1.0.0.zip`，解压后将 `SilkScroll.app` 拖入「应用程序」打开。
+从 [Releases](https://github.com/ALing-lab/SilkScroll/releases) 下载最新版本的 `SilkScroll-v*.zip`，解压后将 `SilkScroll.app` 拖入「应用程序」打开。
 
 首次运行需授予权限：`系统设置 → 隐私与安全性 → 辅助功能`，勾选 `SilkScroll` 后会自动生效。
 
